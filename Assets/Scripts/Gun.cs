@@ -25,6 +25,9 @@ public class Gun : MonoBehaviour
     [SerializeField] Color tracerColor = new Color(1f, 0.9f, 0.4f, 1f);
     float tracerTimer;
 
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip[] shotClips;
+
     Vector3 gunRestPos;
     float hideEffectsTime;
 
@@ -118,6 +121,12 @@ public class Gun : MonoBehaviour
 
     void PlayShotEffects(Vector3 endPoint)
     {
+        if (audioSource && shotClips.Length > 0)
+        {
+            audioSource.pitch = Random.Range(0.95f, 1.05f);
+            audioSource.PlayOneShot(shotClips[Random.Range(0, shotClips.Length)]);
+        }
+
         hideEffectsTime = Time.time + effectDuration;
 
         if (tracer)

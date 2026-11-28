@@ -8,6 +8,8 @@ public class Enemy : MonoBehaviour
     public float hopInterval = 1.5f;
     Rigidbody rb; Transform target; float nextHop;
 
+    [SerializeField] AudioClip deathNoise;
+
     void Start() { rb = GetComponent<Rigidbody>(); target = GameObject.FindWithTag("Player").transform; }
 
     void FixedUpdate()
@@ -24,5 +26,13 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float d) { health -= d; if (health <= 0) Destroy(gameObject); }
+    public void TakeDamage(float d)
+    {
+        health -= d;
+        if (health <= 0)
+        {
+            if (GameManager.Instance != null) GameManager.Instance.AddScore(10);
+            Destroy(gameObject);
+        }
+    }
 }

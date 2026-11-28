@@ -1,5 +1,5 @@
 using UnityEngine;
-using ThomasDev.HealthDamageSystem;
+using ThomasDev.HealthDamageSystem; // modified & renamed script from the health package
 
 public class TumbleweedAttack : MonoBehaviour
 {
